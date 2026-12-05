@@ -2,6 +2,9 @@
   "name": "checkout-demo",
   "version": "1.0.0",
   "private": true,
+  "contributors": [
+    "Imee Panao"
+  ],
   "scripts": {
     "start": "node server.js",
     "lint:compat": "eslint public/js",
