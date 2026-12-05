@@ -2,5 +2,15 @@
   "name": "checkout-demo",
   "version": "1.0.0",
   "private": true,
-  "scripts": { "start": "node server.js" }
+  "scripts": {
+    "start": "node server.js",
+    "lint:compat": "eslint public/js",
+    "test:parse": "node tests/parse-compat.js",
+    "test:e2e": "node tests/checkout.e2e.js",
+    "test": "npm run lint:compat && npm run test:parse && npm run test:e2e"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.5",
+    "eslint-plugin-es-x": "^8.7.0"
+  }
 }

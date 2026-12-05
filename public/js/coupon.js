@@ -1,8 +1,12 @@
 // Coupon handling for the checkout page.
 
-// Adds thousands separators: 1249.5 -> "$1,249.50"
+// 1249.5 -> "$1,249.50"
+// Uses Intl rather than a regex: the previous lookbehind regex (?<!...) is a
+// parse-time SyntaxError in Safari < 16.4, which dropped this whole file and
+// left the "Apply coupon" button with no handler on older iPhones.
+const moneyFormat = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
 function formatMoney(amount) {
-  return '$' + amount.toFixed(2).replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ',');
+  return moneyFormat.format(amount);
 }
 window.formatMoney = formatMoney;
 
