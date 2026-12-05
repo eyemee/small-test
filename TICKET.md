@@ -32,6 +32,13 @@ handles currency formatting properly).
   (or BrowserStack/Sauce). This environment has no WebKit, so engine behavior was
   verified by static analysis, not by running Safari.
 
+### Emulator testing (Flutter app in `mobile/`)
+The Flutter app loads this checkout in a WebView and can switch between the fixed page and the
+original page (`/repro/`). On an **iOS 15 / 16.0–16.3 simulator** the WebView uses that iOS
+version's own WebKit, so it reproduces the bug for real and shows the fix working.
+That checks the engine behavior; still confirm once on a real device or BrowserStack before closing. Android's WebView is Chromium, so both versions
+work there. The app also has a native Flutter version of the checkout. See `mobile/README.md`.
+
 ## Follow-ups (separate tickets)
 - Add `npm test` to CI so `lint:compat` blocks merges.
 - Agree a browser support policy with the client (e.g. "last 2 iOS major versions").

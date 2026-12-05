@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout (repro: original buggy code)</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 420px; margin: 2rem auto; padding: 0 1rem; }
+    .row { display: flex; justify-content: space-between; margin: .4rem 0; }
+    .coupon { display: flex; gap: .5rem; margin: 1rem 0; }
+    .coupon input { flex: 1; padding: .6rem; font-size: 16px; }
+    .coupon button { padding: .6rem 1rem; }
+    #coupon-msg { min-height: 1.2em; font-size: .9rem; }
+    .error { color: #b00020; } .success { color: #0a7a2f; }
+    .total { font-weight: bold; border-top: 1px solid #ccc; padding-top: .5rem; }
+  </style>
+</head>
+<body>
+  <h1>Checkout</h1>
+  <p style="background:#fff3cd;padding:.5rem">Repro page: original coupon.js (bug present).</p>
+  <div class="row"><span>Espresso machine</span><span>$1,249.00</span></div>
+  <div class="row"><span>Milk frother</span><span>$89.50</span></div>
+  <div class="row"><span>Subtotal</span><span id="subtotal"></span></div>
+  <div class="row"><span>Discount</span><span id="discount">–</span></div>
+  <div class="row total"><span>Total</span><span id="total"></span></div>
+
+  <form id="coupon-form" class="coupon">
+    <input id="coupon-code" name="code" placeholder="Coupon code" autocomplete="off">
+    <button id="apply-coupon" type="submit">Apply coupon</button>
+  </form>
+  <p id="coupon-msg" role="status"></p>
+
+  <button id="pay" type="button">Pay now</button>
+
+  <script src="/js/cart.js"></script>
+  <script src="/repro/coupon.js"></script>
+</body>
+</html>
